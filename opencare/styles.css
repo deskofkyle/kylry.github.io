@@ -851,3 +851,122 @@ h1, h2, h3 {
 @media (max-width: 359px) {
   :root { --gutter: 16px; }
 }
+
+/* ---------- Landing page (index only; all classes prefixed lp-) ---------- */
+
+.lp { overflow-x: clip; }
+.lp h1, .lp h2, .lp h3 { letter-spacing: -0.022em; }
+
+.lp-hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(40px, 8vw, 96px) var(--gutter) clamp(48px, 8vw, 96px);
+  text-align: center;
+}
+.lp-team {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 0 0 clamp(24px, 4vw, 44px);
+  padding: 0;
+  list-style: none;
+}
+.lp-team li { flex: 0 1 120px; min-width: 0; }
+.lp-team img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-team li { animation: lp-rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+  .lp-team li:nth-child(2) { animation-delay: 0.06s; }
+  .lp-team li:nth-child(3) { animation-delay: 0.12s; }
+  .lp-team li:nth-child(4) { animation-delay: 0.18s; }
+  .lp-team li:nth-child(5) { animation-delay: 0.24s; }
+}
+@keyframes lp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.lp-hero h1 {
+  margin: 0;
+  font-size: clamp(34px, 5.4vw + 8px, 64px);
+  line-height: 1.06;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.lp-sub {
+  margin: 18px auto 0;
+  max-width: 28em;
+  font-size: clamp(18px, 1vw + 14px, 23px);
+  line-height: 1.35;
+  color: var(--label-2);
+}
+.lp-free { margin: 14px 0 0; font-size: 14px; color: var(--label-2); }
+
+.lp-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  min-height: 56px;
+  margin-top: 32px;
+  padding: 8px 28px;
+  border-radius: 14px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #a6a6a6;
+  line-height: 1.1;
+}
+.lp-badge:hover { text-decoration: none; background: #1d1d1f; }
+.lp-badge:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.lp-badge-small { font-size: 12px; letter-spacing: 0.01em; }
+.lp-badge-big { font-family: var(--font-display); font-size: 27px; font-weight: 600; letter-spacing: -0.02em; }
+
+.lp-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  justify-items: center;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) var(--gutter);
+  text-align: center;
+}
+.lp-copy h2 { margin: 0; font-size: clamp(30px, 3.4vw + 12px, 48px); line-height: 1.08; font-weight: 700; }
+.lp-copy p { margin: 12px auto 0; max-width: 22em; font-size: clamp(17px, 0.8vw + 14px, 21px); line-height: 1.4; color: var(--label-2); }
+.lp-shot {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  border-radius: 9%/4.2%;
+  box-shadow: 0 0 0 1px var(--sep), 0 24px 60px rgba(0, 0, 0, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  .lp-shot { box-shadow: 0 0 0 1px var(--sep), 0 24px 60px rgba(0, 0, 0, 0.6); }
+}
+@media (min-width: 760px) {
+  .lp-feature { grid-template-columns: 1fr 1fr; gap: 64px; text-align: left; }
+  .lp-feature .lp-copy p { margin-left: 0; }
+  .lp-feature .lp-shot { justify-self: center; }
+  .lp-rev .lp-copy { order: 2; }
+}
+
+.lp-method {
+  background: var(--bg-alt);
+  padding: clamp(56px, 9vw, 112px) var(--gutter);
+  text-align: center;
+}
+.lp-method > h2 { margin: 0 0 clamp(32px, 5vw, 56px); font-size: clamp(32px, 3.6vw + 12px, 52px); font-weight: 700; }
+.lp-method ol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.lp-method h3 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+.lp-method p { margin: 0 auto; max-width: 20em; font-size: 17px; line-height: 1.45; color: var(--label-2); }
+@media (min-width: 760px) { .lp-method ol { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+
+.lp-privacy { text-align: center; padding: clamp(64px, 10vw, 128px) var(--gutter); }
+.lp-privacy h2 { margin: 0; font-size: clamp(30px, 3.4vw + 12px, 48px); line-height: 1.1; font-weight: 700; text-wrap: balance; }
+.lp-privacy p { margin: 12px 0 0; font-size: clamp(18px, 1vw + 14px, 23px); color: var(--label-2); }
