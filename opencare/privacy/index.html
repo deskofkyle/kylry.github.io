@@ -31,15 +31,15 @@
     <div class="doc-head">
       <p class="eyebrow">OpenCare</p>
       <h1>Privacy Policy</h1>
-      <p class="updated">Effective and last updated November 30, 2026</p>
+      <p class="updated">Effective and last updated December 1, 2026</p>
     </div>
 
     <section class="summary" aria-labelledby="short">
       <h2 id="short">The short version</h2>
       <ul>
         <li>OpenCare is a daily symptom tracker for chronic illness. Your records are stored on your iPhone. We never receive them.</li>
-        <li>There is no account and no sign-in. The app makes no network requests, and nothing is sent to the developer.</li>
-        <li>There is no advertising, no tracking and no analytics.</li>
+        <li>There is no account and no sign-in. The app does not connect to any outside service unless you choose to share anonymous usage, and your records are never sent to the developer.</li>
+        <li>There is no advertising and no tracking. If you choose, the app shares anonymous usage, such as which screens are used, with Mixpanel, an analytics service. It never includes your health entries.</li>
         <li>Apple Health access is optional and read only. What the app reads stays on your device.</li>
         <li>Backups and reports are files you create, store and share yourself.</li>
         <li>You can delete everything at any time.</li>
@@ -86,7 +86,7 @@
       <li>photos you attach;</li>
       <li>profiles you create for other people, and your settings.</li>
     </ul>
-    <p>The app has no account and no sign-in. It makes no network requests. It does not upload or sync your records, and nothing is sent to the developer. We cannot see your records, and we cannot recover them if you lose them.</p>
+    <p>The app has no account and no sign-in. It does not upload or sync your records, and they are never sent to the developer. The app does not connect to any outside service unless you choose to share anonymous usage (see section 4). We cannot see your records, and we cannot recover them if you lose them.</p>
     <p>If you add an OpenCare widget, the app saves a small summary for it, such as how each recent day was rated and whether today is recorded, in storage shared with the widget on the same device. It does not leave your device. The Lock Screen Live Activity and the reminder buttons work the same way, on your device only.</p>
 
     <h2 id="patterns">3. How patterns are worked out</h2>
@@ -98,6 +98,13 @@
     <h3>Apple Health</h3>
     <p>If you allow it, the app reads data from Apple Health: sleep, steps, heart rate, blood pressure, blood glucose, body temperature, weight and blood oxygen. You choose which of these to allow, and the app works fully without it. The app only reads. It never writes to Apple Health.</p>
     <p>Health data is read on your device and kept on your device, used only to show it next to your records and to work out patterns. It is never transmitted off your device. It is never used for advertising or marketing, and it is never sold or given to data brokers or anyone else. The app follows Apple’s HealthKit rules. You can change access in the Health app or in iOS Settings.</p>
+
+    <h3>Anonymous usage (optional)</h3>
+    <p>The app asks once, in the first-run conversation, whether you would like to help improve OpenCare by sharing anonymous usage. Nothing is sent, and the analytics service is not started, unless you say yes. You can change your answer at any time in Settings, under Share anonymous usage.</p>
+    <p>If you say yes, the app sends events to Mixpanel, an analytics service that acts as our service provider. The events say which screens and features are used, such as that Trends was opened or that a day was recorded, and roughly when. They also carry a few facts about your install: the app version, iOS version, device type and model, your language (not your region), the light or dark setting, and rough counts in ranges, such as 7 to 13 days since you first opened the app or 14 to 29 days recorded. Mixpanel’s servers see your IP address when the app connects; the app asks Mixpanel not to use it to work out your location.</p>
+    <p>The events are tied to a random ID the app makes for your install. It is not your name, email or account, and it is not your device’s advertising or vendor ID. We do not link it to anything else, and we do not use Mixpanel’s user profiles.</p>
+    <p>Anonymous usage never includes your symptoms or how your days are, conditions, medicines or doses, notes, photos, questionnaire names or answers, Apple Health data, profile names, or anything you type.</p>
+    <p>If you turn it off, or choose Delete all data in Settings, the app stops sending, discards the random ID and deletes events that had not been sent yet. Events already sent carry only the random ID, so once it is discarded we cannot tell which are yours.</p>
 
     <h3>Camera and photos</h3>
     <p>If you attach a photo to a day’s record, the app uses the camera or the photo you pick. The image is saved in the app’s private storage on your device. Photo image files are not included in backup files.</p>
@@ -129,7 +136,7 @@
     <p>If you email us, we receive your email address and whatever you write. We use it only to reply and to handle your request. Please do not send health details you do not want us to read. You can ask us to delete your emails at any time.</p>
 
     <h2 id="website">9. This website</h2>
-    <p>This website does not use cookies, analytics or tracking scripts, and it does not load fonts or code from other sites. Our hosting provider may keep standard server logs, such as IP address and browser type, to deliver and secure the site. These logs concern the website, not the app, which makes no network requests. When you tap a link in the app to this website, the page opens in Safari.</p>
+    <p>This website does not use cookies, analytics or tracking scripts, and it does not load fonts or code from other sites. Our hosting provider may keep standard server logs, such as IP address and browser type, to deliver and secure the site. These logs concern the website, not the app. When you tap a link in the app to this website, the page opens in Safari.</p>
 
     <h2 id="never">10. What we do not do</h2>
     <ul>
@@ -137,12 +144,12 @@
       <li>We do not share personal information for advertising.</li>
       <li>We do not track you across apps or websites.</li>
       <li>We do not show ads.</li>
-      <li>We do not use advertising or analytics software in the app.</li>
+      <li>We do not use advertising software in the app. The only analytics software is Mixpanel’s, and it runs only if you choose to share anonymous usage.</li>
       <li>We do not send health data to any server, including our own.</li>
     </ul>
 
     <h2 id="delete">11. Deleting your data</h2>
-    <p>To delete your data, open Settings in the app and tap Delete all data, or delete the app from your device. There is nothing for us to delete on our side, because we never receive your entries.</p>
+    <p>To delete your data, open Settings in the app and tap Delete all data, or delete the app from your device. There is nothing for us to delete on our side, because we never receive your entries. Delete all data also returns the anonymous usage choice to unset and stops sharing.</p>
     <p>Files you created, such as backups, reports and spreadsheets, are yours. Delete them wherever you saved or sent them.</p>
 
     <h2 id="security">12. Security</h2>
@@ -156,12 +163,12 @@
     <p>The app is not directed to children under 13. We do not knowingly collect personal information from children. A parent or carer may use a profile in the app to keep track of a child’s symptoms; those records stay on the parent’s device like any other record. If you believe a child has emailed us personal information, contact us and we will delete it.</p>
 
     <h2 id="california">15. California residents</h2>
-    <p>We do not sell personal information. We do not share personal information for cross-context behavioral advertising. We do not collect your on-device entries at all.</p>
+    <p>We do not sell personal information. We do not share personal information for cross-context behavioral advertising. We do not collect your on-device entries at all. If you choose to share anonymous usage, we receive events tied to a random ID for your install, which is not linked to your name or account.</p>
     <p>The only personal information we may hold is an email you chose to send us. You can ask what we hold, ask us to correct it or ask us to delete it by emailing <a href="mailto:opencareapp@gmail.com">opencareapp@gmail.com</a>. We will not treat you differently for making a request.</p>
 
     <h2 id="eea">16. EEA, UK and Swiss users</h2>
     <p>Your entries stay on your device and we never receive them. For that data we are not a controller, because we do not process it. You control it on your own device.</p>
-    <p>If you email us, we process your email address and message to reply to you. Our legal basis is our legitimate interest in answering support requests. We keep support emails only as long as needed to help you, and they are stored with our email provider in the United States.</p>
+    <p>If you choose to share anonymous usage, Mixpanel processes the events described in section 4 for us, tied to a random ID. Our legal basis is your consent, which you can withdraw at any time in Settings. If you email us, we process your email address and message to reply to you. Our legal basis is our legitimate interest in answering support requests. We keep support emails only as long as needed to help you, and they are stored with our email provider in the United States.</p>
     <p>You may ask to access, correct or delete this information, or object to our use of it, by emailing <a href="mailto:opencareapp@gmail.com">opencareapp@gmail.com</a>. You also have the right to complain to your local data protection authority.</p>
 
     <h2 id="earlier">17. If you used the earlier OpenCare app</h2>
