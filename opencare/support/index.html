@@ -74,17 +74,27 @@
     <h2 id="data">Your data</h2>
     <details>
       <summary>Where is my data stored?</summary>
-      <div><p>On your iPhone only. There is no account and no sign-in, and we never receive your records. We cannot see them or recover them for you. Read the <a href="/opencare/privacy/">Privacy Policy</a>.</p></div>
+      <div><p>On your iPhone. There is no account and no sign-in. If the encrypted cloud backup is on, an encrypted copy is also stored on our hosting providers’ servers in the United States. It is encrypted on your iPhone with a key that stays in your Keychain, so we cannot see your records or recover them for you. You can turn the cloud backup off and delete it at any time in Settings. Read the <a href="/opencare/privacy/">Privacy Policy</a>.</p></div>
     </details>
     <details>
       <summary>Does OpenCare collect any data?</summary>
-      <div><p>Only if you choose. In the first-run conversation, or in Settings under Share anonymous usage, you can share which screens and features are used with Mixpanel, an analytics service, without your name, symptoms, medicines or notes. It is off until you say yes, and you can turn it off at any time. Read the <a href="/opencare/privacy/">Privacy Policy</a>.</p></div>
+      <div><p>Two things can leave your iPhone, and you can turn both off at any time in Settings. The encrypted cloud backup stores your records in a form only you can read, plus a random device id. And in the first-run conversation, or in Settings under Share anonymous usage, you can share which screens and features are used with Mixpanel, an analytics service, without your name, symptoms, medicines or notes. Anonymous usage is not sent until you say yes. Read the <a href="/opencare/privacy/">Privacy Policy</a>.</p></div>
     </details>
     <details>
-      <summary>How do backups work, and how do I move to a new iPhone?</summary>
+      <summary>How do I back up and restore?</summary>
       <div>
-        <p>Backups are optional and you keep them yourself. In Settings, tap Backup and restore, then Create encrypted backup, and choose a passphrase. Save the file somewhere you can reach from the new iPhone, such as the Files app or iCloud Drive. On the new iPhone, install OpenCare and use Restore from backup file on the same screen.</p>
-        <p>Keep the file and its passphrase safe. We cannot open the file or reset the passphrase. Photo image files are not included in the backup.</p>
+        <p><strong>Backup file.</strong> You keep this one yourself. In Settings, tap Backup and restore, then Create encrypted backup, and choose a passphrase. Save the file somewhere you can reach from the new iPhone, such as the Files app or iCloud Drive. On the new iPhone, install OpenCare and use Restore from backup file on the same screen. Keep the file and its passphrase safe. We cannot open the file or reset the passphrase.</p>
+        <p><strong>Cloud backup.</strong> Your records are encrypted on your iPhone and stored on our hosting providers’ servers. It is on by default for new installs, and you can turn it off in the first run or at any time in Settings, under Cloud backup, where it shows when it last backed up and how many records it holds. To restore after you delete and reinstall OpenCare, open the app: it offers to restore your encrypted backup before the first run, and you tap Restore. You can also tap Restore from cloud backup in Settings, under Cloud backup. Restoring adds the records to the iPhone and does not duplicate records already there.</p>
+        <p>To restore on a new iPhone with the cloud backup, sign in with the same Apple Account and turn on iCloud Keychain, which carries the key. Without the key, the backup cannot be read by anyone, including us, and we cannot recover it.</p>
+        <p>Photo image files are not included in either kind of backup, only their details.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How do I delete my cloud backup?</summary>
+      <div>
+        <p>In Settings, tap Cloud backup, then Delete my cloud backup, and confirm. This erases everything stored for your device on the server and turns the backup off. It cannot be undone. What is on your iPhone stays.</p>
+        <p>Delete all data in Settings also asks whether to delete the cloud backup. Turning the switch off only stops new backups; it does not remove the copy already stored. Deleting the app does not delete it either, so delete the cloud backup first if you are removing OpenCare for good.</p>
+        <p>If the key is lost, nobody can read the backup. We cannot tell which backup is yours, because it has no name, email or account, so we cannot delete it for you. A backup that is never used again may be removed by a maintenance clean-up of devices unused for two years, which is run by hand.</p>
       </div>
     </details>
     <details>
@@ -93,7 +103,7 @@
     </details>
     <details>
       <summary>Can I connect Apple Health?</summary>
-      <div><p>Yes, but it is optional. In Settings, open Apple Health and allow the data you want OpenCare to read, such as sleep, steps and heart rate. OpenCare only reads from Health and never writes to it, and what it reads stays on your iPhone. You can change access at any time in the Health app.</p></div>
+      <div><p>Yes, but it is optional. In Settings, open Apple Health and allow the data you want OpenCare to read, such as sleep, steps and heart rate. OpenCare only reads from Health and never writes to it. What it reads is saved with your other records, so it is part of the encrypted cloud backup if you use it. You can change access at any time in the Health app.</p></div>
     </details>
     <details>
       <summary>Can I export my records to a spreadsheet?</summary>
@@ -106,7 +116,7 @@
     <details>
       <summary>How do I delete everything?</summary>
       <div>
-        <p>In Settings, tap Delete all data. This removes every profile, record and setting from your iPhone and cannot be undone. Make a backup first if you want a copy. Deleting the app also removes your records.</p>
+        <p>In Settings, tap Delete all data. This removes every profile, record and setting from your iPhone and cannot be undone. Make a backup first if you want a copy. Deleting the app also removes the records on your iPhone. Delete all data asks whether to delete your cloud backup too; deleting only the app leaves the cloud backup until you delete it in Settings, under Cloud backup.</p>
         <p>Backup files, reports and spreadsheets you saved elsewhere are not removed. Delete them wherever you stored them.</p>
       </div>
     </details>
