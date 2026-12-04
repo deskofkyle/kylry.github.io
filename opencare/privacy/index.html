@@ -41,7 +41,7 @@
         <li>The app has an encrypted cloud backup. Your records are encrypted on your iPhone before they are sent, with a key that stays in your Keychain, so only you can read the backup. We cannot read it and we cannot recover it if you lose the key. It is on by default for new installs, shown in the first run with a way to turn it off, and you can turn it off and delete it any time in Settings.</li>
         <li>There is no account and no sign-in. The backup uses a random device id, not your name or email. The only other outside service is Mixpanel, if you choose to share anonymous usage.</li>
         <li>There is no advertising and no tracking. If you choose, the app shares anonymous usage, such as which screens are used, with Mixpanel, an analytics service. It never includes your health entries.</li>
-        <li>Apple Health access is optional and read only. Readings the app saves are stored with your records, so they are in the encrypted backup if you use it.</li>
+        <li>Apple Health access is optional and read only. What the app reads stays on your iPhone and is not included in the cloud backup.</li>
         <li>Backup files and reports are files you create, store and share yourself.</li>
         <li>You can delete everything on your iPhone, and your cloud backup, at any time.</li>
       </ul>
@@ -99,7 +99,7 @@
 
     <h3>Apple Health</h3>
     <p>If you allow it, the app reads data from Apple Health: sleep, steps, heart rate, blood pressure, blood glucose, body temperature, weight and blood oxygen. You choose which of these to allow, and the app works fully without it. The app only reads. It never writes to Apple Health.</p>
-    <p>Health data is read on your device, used only to show it next to your records and to work out patterns. The app saves what it reads with your other records. If you use the encrypted cloud backup, those saved readings are part of it, encrypted on your device so that we cannot read them (see section 5). Otherwise they are not transmitted off your device. It is never used for advertising or marketing, and it is never sold or given to data brokers or anyone else. The app follows Apple’s HealthKit rules. You can change access in the Health app or in iOS Settings.</p>
+    <p>Health data is read on your device, used only to show it next to your records and to work out patterns. The app saves what it reads on your device with your other records. It is never included in the cloud backup, and it is never transmitted off your device by the app. It is never used for advertising or marketing, and it is never sold or given to data brokers or anyone else. The app follows Apple’s HealthKit rules. You can change access in the Health app or in iOS Settings.</p>
 
     <h3>Anonymous usage (optional)</h3>
     <p>The app asks once, in the first-run conversation, whether you would like to help improve OpenCare by sharing anonymous usage. Nothing is sent, and the analytics service is not started, unless you say yes. You can change your answer at any time in Settings, under Share anonymous usage.</p>
@@ -135,7 +135,7 @@
     <p>The server cannot see symptom names, ratings, notes, medicines, kinds of record or the dates of your days.</p>
 
     <h3>What is backed up</h3>
-    <p>The same records the backup file holds: ratings, symptoms, notes, medicines and doses, appointments, measurements (including readings the app has saved from Apple Health), questionnaire answers, profiles and your list of symptoms to check in on. Photo image files are not backed up, only their details.</p>
+    <p>The same records the backup file holds: ratings, symptoms, notes, medicines and doses, appointments, measurements you typed yourself, questionnaire answers, profiles and your list of symptoms to check in on. Photo image files are not backed up, only their details. Readings from Apple Health are not backed up either: they stay on your iPhone, and after a restore you can read them from Apple Health again.</p>
 
     <h3>Who hosts it</h3>
     <p>The service runs on Vercel (the server function, in the United States, US East) with a Neon PostgreSQL database (in the United States, us-east-1). Both act as our service providers and only handle the encrypted data described above on our behalf. Nothing from the backup is sent to advertisers, data brokers or analytics.</p>
