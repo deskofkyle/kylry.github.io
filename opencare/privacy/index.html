@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy Policy - OpenCare</title>
-  <meta name="description" content="How OpenCare handles your data. Your health entries stay on your iPhone. There is no account, no advertising and no tracking.">
+  <meta name="description" content="How OpenCare handles your data. Your records are on your iPhone. An encrypted cloud backup, which only you can read, can be turned off at any time. There is no account, no advertising and no tracking.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -31,18 +31,19 @@
     <div class="doc-head">
       <p class="eyebrow">OpenCare</p>
       <h1>Privacy Policy</h1>
-      <p class="updated">Effective and last updated December 1, 2026</p>
+      <p class="updated">Effective and last updated December 3, 2026</p>
     </div>
 
     <section class="summary" aria-labelledby="short">
       <h2 id="short">The short version</h2>
       <ul>
-        <li>OpenCare is a daily symptom tracker for chronic illness. Your records are stored on your iPhone. We never receive them.</li>
-        <li>There is no account and no sign-in. The app does not connect to any outside service unless you choose to share anonymous usage, and your records are never sent to the developer.</li>
+        <li>OpenCare is a daily symptom tracker for chronic illness. Your records are stored on your iPhone.</li>
+        <li>The app has an encrypted cloud backup. Your records are encrypted on your iPhone before they are sent, with a key that stays in your Keychain, so only you can read the backup. We cannot read it and we cannot recover it if you lose the key. It is on by default for new installs, shown in the first run with a way to turn it off, and you can turn it off and delete it any time in Settings.</li>
+        <li>There is no account and no sign-in. The backup uses a random device id, not your name or email. The only other outside service is Mixpanel, if you choose to share anonymous usage.</li>
         <li>There is no advertising and no tracking. If you choose, the app shares anonymous usage, such as which screens are used, with Mixpanel, an analytics service. It never includes your health entries.</li>
-        <li>Apple Health access is optional and read only. What the app reads stays on your device.</li>
-        <li>Backups and reports are files you create, store and share yourself.</li>
-        <li>You can delete everything at any time.</li>
+        <li>Apple Health access is optional and read only. What the app reads stays on your iPhone and is not included in the cloud backup.</li>
+        <li>Backup files and reports are files you create, store and share yourself.</li>
+        <li>You can delete everything on your iPhone, and your cloud backup, at any time.</li>
       </ul>
     </section>
 
@@ -50,9 +51,10 @@
       <h2 id="toc-title">On this page</h2>
       <ol>
         <li><a href="#who">Who we are</a></li>
-        <li><a href="#on-device">Data that stays on your device</a></li>
+        <li><a href="#on-device">Data on your device</a></li>
         <li><a href="#patterns">How patterns are worked out</a></li>
         <li><a href="#optional">Optional features</a></li>
+        <li><a href="#cloud-backup">Encrypted cloud backup</a></li>
         <li><a href="#sharing">Files you create and share</a></li>
         <li><a href="#purchases">Purchases</a></li>
         <li><a href="#apple">Information Apple may share with us</a></li>
@@ -75,8 +77,8 @@
     <p>OpenCare (the “app”) is published and operated by Kyle Ryan, an individual developer based in California, USA. In this policy, “we”, “us” and “the developer” mean Kyle Ryan.</p>
     <p>This policy covers the OpenCare app (version 2026.11.15 and later) and this website. Contact: <a href="mailto:opencareapp@gmail.com">opencareapp@gmail.com</a>.</p>
 
-    <h2 id="on-device">2. Data that stays on your device</h2>
-    <p>Everything you record is stored only on your device, in the app’s private storage. This includes:</p>
+    <h2 id="on-device">2. Data on your device</h2>
+    <p>Everything you record is stored on your device, in the app’s private storage. This includes:</p>
     <ul>
       <li>your daily symptom ratings, the symptoms you score from 0 to 10, flares and the times you recorded them;</li>
       <li>notes and the factors you note;</li>
@@ -86,18 +88,18 @@
       <li>photos you attach;</li>
       <li>profiles you create for other people, and your settings.</li>
     </ul>
-    <p>The app has no account and no sign-in. It does not upload or sync your records, and they are never sent to the developer. The app does not connect to any outside service unless you choose to share anonymous usage (see section 4). We cannot see your records, and we cannot recover them if you lose them.</p>
+    <p>The app has no account and no sign-in. Your records are not sent anywhere except, in encrypted form, to the cloud backup (see section 5), unless you turn the backup off. They are never sent to the developer in a form we can read. The only other outside service the app connects to is Mixpanel, if you choose to share anonymous usage (see section 4). We cannot read your records, and we cannot recover them if you lose them.</p>
     <p>If you add an OpenCare widget, the app saves a small summary for it, such as how each recent day was rated and whether today is recorded, in storage shared with the widget on the same device. It does not leave your device. The Lock Screen Live Activity and the reminder buttons work the same way, on your device only.</p>
 
     <h2 id="patterns">3. How patterns are worked out</h2>
-    <p>The app finds patterns, such as a symptom that tends to follow short sleep, by counting and averaging your entries on your device. The five characters, the questions and all of the wording in the app are built in. Nothing is sent to us or to any cloud service, including any artificial intelligence service, to do this.</p>
+    <p>The app finds patterns, such as a symptom that tends to follow short sleep, by counting and averaging your entries on your device. The five characters, the questions and all of the wording in the app are built in. Nothing is sent to us or to any cloud service, including any artificial intelligence service, to work them out. The cloud backup only stores your encrypted records.</p>
 
     <h2 id="optional">4. Optional features</h2>
     <p>Each feature below needs your permission first. You can turn each one off again at any time.</p>
 
     <h3>Apple Health</h3>
     <p>If you allow it, the app reads data from Apple Health: sleep, steps, heart rate, blood pressure, blood glucose, body temperature, weight and blood oxygen. You choose which of these to allow, and the app works fully without it. The app only reads. It never writes to Apple Health.</p>
-    <p>Health data is read on your device and kept on your device, used only to show it next to your records and to work out patterns. It is never transmitted off your device. It is never used for advertising or marketing, and it is never sold or given to data brokers or anyone else. The app follows Apple’s HealthKit rules. You can change access in the Health app or in iOS Settings.</p>
+    <p>Health data is read on your device, used only to show it next to your records and to work out patterns. The app saves what it reads on your device with your other records. It is never included in the cloud backup, and it is never transmitted off your device by the app. It is never used for advertising or marketing, and it is never sold or given to data brokers or anyone else. The app follows Apple’s HealthKit rules. You can change access in the Health app or in iOS Settings.</p>
 
     <h3>Anonymous usage (optional)</h3>
     <p>The app asks once, in the first-run conversation, whether you would like to help improve OpenCare by sharing anonymous usage. Nothing is sent, and the analytics service is not started, unless you say yes. You can change your answer at any time in Settings, under Share anonymous usage.</p>
@@ -107,7 +109,7 @@
     <p>If you turn it off, or choose Delete all data in Settings, the app stops sending, discards the random ID and deletes events that had not been sent yet. Events already sent carry only the random ID, so once it is discarded we cannot tell which are yours.</p>
 
     <h3>Camera and photos</h3>
-    <p>If you attach a photo to a day’s record, the app uses the camera or the photo you pick. The image is saved in the app’s private storage on your device. Photo image files are not included in backup files.</p>
+    <p>If you attach a photo to a day’s record, the app uses the camera or the photo you pick. The image is saved in the app’s private storage on your device. Photo image files are not included in backup files or in the cloud backup.</p>
 
     <h3>App Lock</h3>
     <p>You can require Face ID or your passcode to open the app. iOS performs the check. The app only learns whether it passed. It never receives your face data or your passcode.</p>
@@ -115,7 +117,36 @@
     <h3>Reminders and notifications</h3>
     <p>Notifications are sent only if you allow them. The daily reminder is off until you choose a time. Once notifications are allowed, the app can also send a note on Monday morning when last week’s summary is ready, and a single return reminder after five days without a log; each has its own switch in Settings. Medicine and appointment reminders follow the times you set. All of these are local notifications scheduled on your device. The app does not use push notifications, and we do not run a notification server.</p>
 
-    <h2 id="sharing">5. Files you create and share</h2>
+    <h2 id="cloud-backup">5. Encrypted cloud backup</h2>
+    <p>OpenCare can keep an encrypted backup of your records on a server, so you can get them back after you reinstall the app or move to a new iPhone. It is a backup, not a sync: one iPhone writes to it, and nothing is merged from other devices.</p>
+
+    <h3>When it is on</h3>
+    <p>On a new install the backup is on by default. It is shown in the first-run conversation, with a way to turn it off (“No, keep it here only”). If you updated from a version that had no cloud backup, nothing is uploaded until you answer a one-time question. You can turn the backup off at any time in Settings, under Cloud backup.</p>
+
+    <h3>Encrypted on your iPhone</h3>
+    <p>Each record is encrypted on your iPhone before it is sent. The key is made on your iPhone and kept in your Keychain, and iCloud Keychain syncs it if you use that. The key never leaves your Keychain, so the server stores only bytes it cannot read. We cannot read your records, and we cannot recover them if the key is lost. Anyone who can unlock your iPhone, or who has your Apple Account with iCloud Keychain, can also use the key.</p>
+
+    <h3>What the server receives</h3>
+    <ul>
+      <li>A random device id made on your iPhone, and a secret that proves later requests come from the same iPhone. The server keeps only a hash of the secret. Neither is your name, email, account, or Apple’s advertising or vendor ID.</li>
+      <li>Your encrypted records, their sizes, when each was written, and the app version and platform, sent when the device is registered.</li>
+      <li>The IP address of your connection, which the hosting provider sees while it handles a request. IP addresses are not stored. A salted hash of the address is kept briefly to limit how often devices can register.</li>
+    </ul>
+    <p>The server cannot see symptom names, ratings, notes, medicines, kinds of record or the dates of your days.</p>
+
+    <h3>What is backed up</h3>
+    <p>The same records the backup file holds: ratings, symptoms, notes, medicines and doses, appointments, measurements you typed yourself, questionnaire answers, profiles and your list of symptoms to check in on. Photo image files are not backed up, only their details. Readings from Apple Health are not backed up either: they stay on your iPhone, and after a restore you can read them from Apple Health again.</p>
+
+    <h3>Who hosts it</h3>
+    <p>The service runs on Vercel (the server function, in the United States, US East) with a Neon PostgreSQL database (in the United States, us-east-1). Both act as our service providers and only handle the encrypted data described above on our behalf. Nothing from the backup is sent to advertisers, data brokers or analytics.</p>
+
+    <h3>How long it is kept</h3>
+    <p>Your backup is kept until you delete it. A backup that has not been used for a long time may be deleted: our maintenance script can remove devices not seen for two years (730 days). That clean-up is run by hand, not on an automatic schedule, so we cannot promise when or whether it happens.</p>
+
+    <h3>Turning it off and deleting it</h3>
+    <p>In Settings, under Cloud backup, the switch stops further uploads and leaves the copy already on the server. “Delete my cloud backup” erases everything stored for your device and turns the backup off. Delete all data asks whether to delete the cloud backup as well. Deleting the app does not delete the cloud backup; this is what lets you restore it after a reinstall.</p>
+
+    <h2 id="sharing">6. Files you create and share</h2>
     <p>You can create three kinds of file. In each case you create the file, you choose where it goes, and we never receive it.</p>
     <ul>
       <li><strong>Backup file (optional).</strong> An encrypted file for keeping a copy or moving to a new iPhone. It is protected with a passphrase you choose, using AES-256 encryption. You create it and store it yourself. We cannot open it or reset the passphrase.</li>
@@ -124,60 +155,60 @@
     </ul>
     <p>The report and spreadsheet are not encrypted. They leave the app only when you send them through the iOS share sheet. Once you share them, for example by Mail, Messages or AirDrop, or save them to Files or iCloud Drive, they are handled by the app or person you shared them with, under their own terms.</p>
 
-    <h2 id="purchases">6. Purchases</h2>
+    <h2 id="purchases">7. Purchases</h2>
     <p>No in-app purchases are offered in this version of the app. Every feature is free, and the app does not collect payment information.</p>
     <p>If a subscription is offered in a later version, Apple will process the payment, and we will not receive your card details or billing address. We will update this policy before that happens, and the app will show the price and terms before you are asked to pay.</p>
 
-    <h2 id="apple">7. Information Apple may share with us</h2>
+    <h2 id="apple">8. Information Apple may share with us</h2>
     <p>If you chose to share analytics with app developers in iOS Settings, Apple may give us aggregated crash and usage statistics. These do not identify you and do not include your entries. You can change this choice in iOS Settings under Privacy &amp; Security, Analytics &amp; Improvements.</p>
     <p>Apple also gives developers general App Store figures, such as download and sales totals.</p>
 
-    <h2 id="email">8. If you email us</h2>
+    <h2 id="email">9. If you email us</h2>
     <p>If you email us, we receive your email address and whatever you write. We use it only to reply and to handle your request. Please do not send health details you do not want us to read. You can ask us to delete your emails at any time.</p>
 
-    <h2 id="website">9. This website</h2>
+    <h2 id="website">10. This website</h2>
     <p>This website does not use cookies, analytics or tracking scripts, and it does not load fonts or code from other sites. Our hosting provider may keep standard server logs, such as IP address and browser type, to deliver and secure the site. These logs concern the website, not the app. When you tap a link in the app to this website, the page opens in Safari.</p>
 
-    <h2 id="never">10. What we do not do</h2>
+    <h2 id="never">11. What we do not do</h2>
     <ul>
       <li>We do not sell personal information.</li>
       <li>We do not share personal information for advertising.</li>
       <li>We do not track you across apps or websites.</li>
       <li>We do not show ads.</li>
       <li>We do not use advertising software in the app. The only analytics software is Mixpanel’s, and it runs only if you choose to share anonymous usage.</li>
-      <li>We do not send health data to any server, including our own.</li>
+      <li>We do not read your health data. The only place it goes is the encrypted cloud backup, if you use it, where we cannot read it.</li>
     </ul>
 
-    <h2 id="delete">11. Deleting your data</h2>
-    <p>To delete your data, open Settings in the app and tap Delete all data, or delete the app from your device. There is nothing for us to delete on our side, because we never receive your entries. Delete all data also returns the anonymous usage choice to unset and stops sharing.</p>
+    <h2 id="delete">12. Deleting your data</h2>
+    <p>To delete the records on your iPhone, open Settings in the app and tap Delete all data, or delete the app from your device. Delete all data asks whether to delete your cloud backup too. If you only delete the app, the cloud backup stays until you delete it in Settings, under Cloud backup, with “Delete my cloud backup” (you can reinstall to do this). Deleting the cloud backup erases everything stored for your device. Delete all data also returns the anonymous usage choice to unset and stops sharing.</p>
     <p>Files you created, such as backups, reports and spreadsheets, are yours. Delete them wherever you saved or sent them.</p>
 
-    <h2 id="security">12. Security</h2>
-    <p>Your entries are stored in the app’s private storage and protected by your device’s security, such as your passcode. You can add App Lock. Backup files are encrypted. No method of storage is perfectly secure, so keep your device locked and up to date, and keep backup files and their passphrase somewhere safe.</p>
+    <h2 id="security">13. Security</h2>
+    <p>Your entries are stored in the app’s private storage and protected by your device’s security, such as your passcode. You can add App Lock. Backup files and the cloud backup are encrypted. No method of storage is perfectly secure, so keep your device locked and up to date, and keep backup files and their passphrase somewhere safe.</p>
     <p>If you use iCloud Backup or back up your iPhone to a computer, a copy of the app’s data may be included in that backup. Those backups are controlled by you and Apple under your Apple settings. We have no access to them.</p>
 
-    <h2 id="health-law">13. Health privacy laws</h2>
+    <h2 id="health-law">14. Health privacy laws</h2>
     <p>OpenCare is a personal wellness tool. The developer is not a health care provider, health plan or other “covered entity” under the US Health Insurance Portability and Accountability Act (HIPAA), and the app is not a service regulated by HIPAA.</p>
 
-    <h2 id="children">14. Children</h2>
-    <p>The app is not directed to children under 13. We do not knowingly collect personal information from children. A parent or carer may use a profile in the app to keep track of a child’s symptoms; those records stay on the parent’s device like any other record. If you believe a child has emailed us personal information, contact us and we will delete it.</p>
+    <h2 id="children">15. Children</h2>
+    <p>The app is not directed to children under 13. We do not knowingly collect personal information from children. A parent or carer may use a profile in the app to keep track of a child’s symptoms; those records are handled like any other record. If you believe a child has emailed us personal information, contact us and we will delete it.</p>
 
-    <h2 id="california">15. California residents</h2>
-    <p>We do not sell personal information. We do not share personal information for cross-context behavioral advertising. We do not collect your on-device entries at all. If you choose to share anonymous usage, we receive events tied to a random ID for your install, which is not linked to your name or account.</p>
+    <h2 id="california">16. California residents</h2>
+    <p>We do not sell personal information. We do not share personal information for cross-context behavioral advertising. We cannot read your records. If you use the cloud backup, our service providers store your encrypted records, a random device id, their sizes and write times (see section 5), none of which is linked to your name or account. If you choose to share anonymous usage, we receive events tied to a random ID for your install, which is not linked to your name or account.</p>
     <p>The only personal information we may hold is an email you chose to send us. You can ask what we hold, ask us to correct it or ask us to delete it by emailing <a href="mailto:opencareapp@gmail.com">opencareapp@gmail.com</a>. We will not treat you differently for making a request.</p>
 
-    <h2 id="eea">16. EEA, UK and Swiss users</h2>
-    <p>Your entries stay on your device and we never receive them. For that data we are not a controller, because we do not process it. You control it on your own device.</p>
+    <h2 id="eea">17. EEA, UK and Swiss users</h2>
+    <p>Your entries are stored on your device, where you control them. If you use the cloud backup (section 5), the server holds them only in encrypted form that we cannot read, together with a random device id, record sizes and write times, and Vercel and Neon process that on our behalf. For that device id and metadata we are the controller. Our legal basis is providing the backup you chose to use, which you can turn off and delete at any time in Settings. The data is stored in the United States.</p>
     <p>If you choose to share anonymous usage, Mixpanel processes the events described in section 4 for us, tied to a random ID. Our legal basis is your consent, which you can withdraw at any time in Settings. If you email us, we process your email address and message to reply to you. Our legal basis is our legitimate interest in answering support requests. We keep support emails only as long as needed to help you, and they are stored with our email provider in the United States.</p>
     <p>You may ask to access, correct or delete this information, or object to our use of it, by emailing <a href="mailto:opencareapp@gmail.com">opencareapp@gmail.com</a>. You also have the right to complain to your local data protection authority.</p>
 
-    <h2 id="earlier">17. If you used the earlier OpenCare app</h2>
+    <h2 id="earlier">18. If you used the earlier OpenCare app</h2>
     <p>This version of OpenCare is a new app that replaces the earlier one. Entries from the earlier app are not carried over into this version. This policy replaces the earlier privacy policy for OpenCare.</p>
 
-    <h2 id="changes">18. Changes to this policy</h2>
+    <h2 id="changes">19. Changes to this policy</h2>
     <p>We may update this policy, for example when a feature changes or before a subscription is offered. We will post the new version on this page and change the date at the top. If a change affects how your data is handled in an important way, we will also tell you in the app before it takes effect.</p>
 
-    <h2 id="contact">19. Contact</h2>
+    <h2 id="contact">20. Contact</h2>
     <p>Kyle Ryan<br>California, USA<br><a href="mailto:opencareapp@gmail.com">opencareapp@gmail.com</a></p>
   </main>
 
