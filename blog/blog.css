@@ -134,14 +134,12 @@ a:hover {
 }
 
 .masthead nav a,
-.site-footer > *,
-.social-share {
+.site-footer > * {
     font: 600 0.8em/1.4 var(--sans);
 }
 
 .masthead nav a,
-.site-footer a,
-.social-share a {
+.site-footer a {
     display: inline-block;
     padding: 12px 0;
 }
@@ -480,16 +478,6 @@ main.column {
     .kudos i::after {
         transition: none;
     }
-}
-
-.social-share {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0 20px;
-    margin: 0 0 1.6em;
-    color: var(--soft);
 }
 
 .author {

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<!-- The 1200x630 picture that social sites show with a link. build-blog.mjs fills in {{…}}. -->
+<style>
+@font-face { font-family: Newsreader; src: url({{fonts}}/Newsreader.woff2); font-weight: 200 800; }
+@font-face { font-family: Newsreader; src: url({{fonts}}/Newsreader-Italic.woff2); font-weight: 200 800; font-style: italic; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #f3efe6; }
+body {
+  width: 1200px; height: 630px; padding: 34px;
+  font-family: Newsreader, Georgia, serif; color: #000; text-align: center;
+}
+main {
+  height: 100%; padding: 44px 70px 40px; border: 2px solid #000; outline: 1px solid #000; outline-offset: -10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+}
+p { font-size: 32px; }
+h1 { font-size: {{size}}px; font-weight: 500; font-style: italic; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.mark { font-size: 44px; line-height: 1; margin-top: 26px; color: #1a3fd0; }
+</style>
+<main>
+  <p>{{above}}</p>
+  <div><h1>{{title}}</h1><div class="mark">❦</div></div>
+  <p>{{below}}</p>
+</main>
+</html>

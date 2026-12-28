@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- The template for every post. Edit this file, then run: node scripts/build-blog.mjs -->
+<html lang="en" data-post="welcome-to-my-blog.md">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to My Blog - Kyle Ryan</title>
+    <!-- share tags -->
+    <link rel="canonical" href="https://deskofkyle.com/blog/welcome-to-my-blog/">
+    <meta name="description" content="This is the beginning of my blog where I'll share thoughts on technology, humanity, and art.">
+    <meta name="author" content="Kyle Ryan">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Kyle Ryan">
+    <meta property="og:title" content="Welcome to My Blog">
+    <meta property="og:description" content="This is the beginning of my blog where I'll share thoughts on technology, humanity, and art.">
+    <meta property="og:url" content="https://deskofkyle.com/blog/welcome-to-my-blog/">
+    <meta property="og:image" content="https://deskofkyle.com/blog/welcome-to-my-blog/card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Welcome to My Blog, by Kyle Ryan">
+    <meta property="article:published_time" content="2024-01-01">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Welcome to My Blog","description":"This is the beginning of my blog where I'll share thoughts on technology, humanity, and art.","url":"https://deskofkyle.com/blog/welcome-to-my-blog/","image":"https://deskofkyle.com/blog/welcome-to-my-blog/card.png","author":{"@type":"Person","name":"Kyle Ryan","url":"https://deskofkyle.com/"},"datePublished":"2024-01-01"}</script>
+    <!-- /share tags -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=swap">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <link rel="stylesheet" href="/blog/share.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <a class="running-head" href="/blog/">Kyle Ryan</a>
+
+    <article class="column">
+        <p class="post-meta"><time id="post-date"></time><span id="post-minutes"></span><span class="human">Written by a human</span></p>
+
+        <div class="prose" id="post-content">
+            <p class="loading">Loading post content...</p>
+        </div>
+
+        <div class="kudos-row">
+            <button class="kudos" id="heart-btn" aria-pressed="false">
+                <i></i><span><span id="heart-count">0</span> kudos</span>
+            </button>
+        </div>
+
+        <!-- Filled in by share.js -->
+        <div id="share"></div>
+
+        <div class="author">
+            <svg class="emblem" viewBox="-150 -150 300 300" aria-hidden="true"><path d="M128 0L147 13L126 22L143 38L120 44L134 63L111 64L121 85L98 82L105 105L82 98L85 121L64 111L63 134L44 120L38 143L22 126L13 147L0 128L-13 147L-22 126L-38 143L-44 120L-63 134L-64 111L-85 121L-82 98L-105 105L-98 82L-121 85L-111 64L-134 63L-120 44L-143 38L-126 22L-147 13L-128 0L-147 -13L-126 -22L-143 -38L-120 -44L-134 -63L-111 -64L-121 -85L-98 -82L-105 -105L-82 -98L-85 -121L-64 -111L-63 -134L-44 -120L-38 -143L-22 -126L-13 -147L-0 -128L13 -147L22 -126L38 -143L44 -120L63 -134L64 -111L85 -121L82 -98L105 -105L98 -82L121 -85L111 -64L134 -63L120 -44L143 -38L126 -22L147 -13Z"/><text y="58">K</text></svg>
+            <div><b>Kyle Ryan</b><span>Software engineer in San Francisco, writing about technology, humanity and art. Every post here is written by a human.</span></div>
+        </div>
+
+        <div class="next" id="next" hidden>
+            <p class="kicker">Now read this</p>
+            <h2><a id="next-link" href="/blog/"></a></h2>
+            <p id="next-excerpt"></p>
+        </div>
+    </article>
+
+    <footer class="column site-footer">
+        <span>© <span id="year">2026</span> Kyle Ryan · Written by a human</span>
+        <a href="/blog/">All posts</a>
+        <a href="/">Home</a>
+    </footer>
+
+    <script src="/blog/blog.js"></script>
+    <script src="/blog/share.js"></script>
+    <script>
+        // Set by scripts/build-blog.mjs on the page it writes for each post.
+        const postFilename = document.documentElement.dataset.post;
+        let POSTS = [], postIndex = -1, meta;
+        const content = document.getElementById('post-content');
+
+        async function loadPost() {
+            if (!postFilename) {
+                content.innerHTML = '<p class="loading">No post specified.</p>';
+                return;
+            }
+
+            try {
+                // Only files listed in posts.json are loaded.
+                POSTS = await loadPosts();
+                postIndex = POSTS.findIndex(post => post.filename === postFilename);
+                meta = POSTS[postIndex];
+                if (!meta) throw new Error('Post not found');
+                const response = await fetch('/blog/posts/' + meta.filename);
+                if (!response.ok) throw new Error('Post not found');
+
+                content.innerHTML = marked.parse(await response.text());
+
+                // The drop cap goes on the first paragraph that starts with text.
+                const lead = [...content.querySelectorAll(':scope > p')]
+                    .find(p => !p.querySelector('img') && p.textContent.trim().length > 80);
+                if (lead) lead.classList.add('lead');
+
+                const words = content.textContent.trim().split(/\s+/).length;
+                document.getElementById('post-date').dateTime = meta.date;
+                document.getElementById('post-date').textContent = formatDate(meta.date);
+                document.getElementById('post-minutes').textContent = ' · ' + Math.max(1, Math.round(words / 220)) + ' min read';
+                document.title = meta.title + ' - Kyle Ryan';
+
+                showNextPost();
+                setupSharing({
+                    url: document.querySelector('link[rel=canonical]').href,
+                    title: meta.title,
+                    excerpt: meta.excerpt,
+                    content,
+                    mount: document.getElementById('share')
+                });
+            } catch (error) {
+                console.error('Error loading post:', error);
+                content.innerHTML = '<p class="loading">This post could not be loaded. <a href="/blog/">Back to all posts</a>.</p>';
+            }
+        }
+
+        // Points to the next older post, or back to the newest from the oldest.
+        function showNextPost() {
+            if (POSTS.length < 2) return;
+            const next = POSTS[(postIndex + 1) % POSTS.length];
+            const link = document.getElementById('next-link');
+            link.href = postPath(next);
+            link.textContent = next.title;
+            document.getElementById('next-excerpt').textContent = next.excerpt;
+            document.getElementById('next').hidden = false;
+        }
+
+        // Kudos button, backed by the existing hearts API
+        const heartButton = document.getElementById('heart-btn');
+        const heartCount = document.getElementById('heart-count');
+        const currentPostId = postFilename || 'default';
+        let userHasLiked = false;
+
+        async function loadHeartData() {
+            try {
+                userHasLiked = localStorage.getItem(`liked_${currentPostId}`) === 'true';
+                const response = await fetch(`/api/hearts?postId=${encodeURIComponent(currentPostId)}`);
+                const data = response.ok ? await response.json() : {};
+                updateHeartUI(data.count || 0, userHasLiked);
+            } catch (error) {
+                console.log('Heart data load failed, using fallback');
+                updateHeartUI(0, userHasLiked);
+            }
+        }
+
+        async function handleHeartClick() {
+            if (userHasLiked) return; // Prevent multiple likes
+
+            try {
+                const response = await fetch('/api/hearts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ postId: currentPostId })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    userHasLiked = true;
+                    localStorage.setItem(`liked_${currentPostId}`, 'true');
+                    updateHeartUI(data.count, true);
+                } else {
+                    console.log('Heart update failed');
+                }
+            } catch (error) {
+                console.log('Heart update failed:', error);
+            }
+        }
+
+        function updateHeartUI(count, liked) {
+            heartCount.textContent = count;
+            heartButton.setAttribute('aria-pressed', liked);
+        }
+
+        heartButton.addEventListener('click', handleHeartClick);
+        document.getElementById('year').textContent = new Date().getFullYear();
+        loadPost();
+        loadHeartData();
+    </script>
+</body>
+</html>

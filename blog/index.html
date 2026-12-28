@@ -4,10 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog - Kyle Ryan</title>
+    <!-- share tags -->
+    <link rel="canonical" href="https://deskofkyle.com/blog/">
+    <meta name="description" content="Posts by Kyle Ryan on technology, humanity, and art.">
+    <meta name="author" content="Kyle Ryan">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kyle Ryan">
+    <meta property="og:title" content="Kyle Ryan's blog">
+    <meta property="og:description" content="Posts by Kyle Ryan on technology, humanity, and art.">
+    <meta property="og:url" content="https://deskofkyle.com/blog/">
+    <meta property="og:image" content="https://deskofkyle.com/blog/card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kyle Ryan's blog">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Kyle Ryan's blog","description":"Posts by Kyle Ryan on technology, humanity, and art.","url":"https://deskofkyle.com/blog/","image":"https://deskofkyle.com/blog/card.png","author":{"@type":"Person","name":"Kyle Ryan","url":"https://deskofkyle.com/"}}</script>
+    <!-- /share tags -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=swap">
-    <link rel="stylesheet" href="blog.css">
+    <link rel="stylesheet" href="/blog/blog.css">
 </head>
 <body>
     <header class="masthead">
@@ -16,8 +32,8 @@
         <p class="tagline">Software engineer in San Francisco. Technology, humanity and art.</p>
         <p class="human">Written by a human</p>
         <nav>
-            <a href="../index.html">Home</a>
-            <a href="../resume.pdf">Résumé</a>
+            <a href="/">Home</a>
+            <a href="/resume.pdf">Résumé</a>
         </nav>
     </header>
 
@@ -28,10 +44,10 @@
 
     <footer class="column site-footer">
         <span>© <span id="year">2026</span> Kyle Ryan · Written by a human</span>
-        <a href="../index.html">Home</a>
+        <a href="/">Home</a>
     </footer>
 
-    <script src="blog.js"></script>
+    <script src="/blog/blog.js"></script>
     <script>
         // The list of posts lives in posts.json. Newest first; numbered from the oldest.
         const list = document.getElementById('posts');
@@ -41,7 +57,7 @@
             numeral.className = 'numeral';
             numeral.textContent = toRoman(POSTS.length - i) + '.';
             const link = document.createElement('a');
-            link.href = 'post.html?post=' + encodeURIComponent(post.filename);
+            link.href = postPath(post);
             link.textContent = post.title;
             const title = document.createElement('span');
             title.className = 'entry';

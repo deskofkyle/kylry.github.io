@@ -31,6 +31,11 @@
 - Avoid overly casual expressions - write for a professional audience
 - Include proper attribution for images and external sources
 
+## Publishing a Post
+1. Add the Markdown file to `blog/posts/` and an entry (newest first) to `blog/posts.json`. The `excerpt` is what people see under the title when the post is shared, so make it a complete sentence or two.
+2. Run `node scripts/build-blog.mjs` and commit everything it writes. It creates `blog/<slug>/index.html` and the preview image `blog/<slug>/card.png`.
+3. Do not edit `blog/<slug>/index.html` by hand. Edit `blog/post.html` and run the script again.
+
 ## Blog Post Requirements
 - Header image with attribution
 - Clear introduction that establishes the post's value proposition
