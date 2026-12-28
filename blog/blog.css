@@ -426,60 +426,6 @@ main.column {
 
 /* After the post */
 
-.kudos-row {
-    margin: 2.4em 0 0.6em;
-    text-align: center;
-}
-
-.kudos {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: 650 1em var(--serif);
-    cursor: pointer;
-}
-
-.kudos i {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border: 4px solid var(--ink);
-    border-radius: 50%;
-}
-
-.kudos i::after {
-    content: "";
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--accent);
-    transform: scale(0.26);
-    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
-}
-
-.kudos:hover i::after {
-    transform: scale(0.5);
-}
-
-.kudos[aria-pressed="true"] {
-    cursor: default;
-}
-
-.kudos[aria-pressed="true"] i::after {
-    transform: scale(0.9);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .kudos i::after {
-        transition: none;
-    }
-}
-
 .author {
     display: flex;
     align-items: center;

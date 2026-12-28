@@ -39,12 +39,6 @@
             <p class="loading">Loading post content...</p>
         </div>
 
-        <div class="kudos-row">
-            <button class="kudos" id="heart-btn" aria-pressed="false">
-                <i></i><span><span id="heart-count">0</span> kudos</span>
-            </button>
-        </div>
-
         <!-- Filled in by share.js -->
         <div id="share"></div>
 
@@ -131,56 +125,8 @@
             document.getElementById('next').hidden = false;
         }
 
-        // Kudos button, backed by the existing hearts API
-        const heartButton = document.getElementById('heart-btn');
-        const heartCount = document.getElementById('heart-count');
-        const currentPostId = postFilename || 'default';
-        let userHasLiked = false;
-
-        async function loadHeartData() {
-            try {
-                userHasLiked = localStorage.getItem(`liked_${currentPostId}`) === 'true';
-                const response = await fetch(`/api/hearts?postId=${encodeURIComponent(currentPostId)}`);
-                const data = response.ok ? await response.json() : {};
-                updateHeartUI(data.count || 0, userHasLiked);
-            } catch (error) {
-                console.log('Heart data load failed, using fallback');
-                updateHeartUI(0, userHasLiked);
-            }
-        }
-
-        async function handleHeartClick() {
-            if (userHasLiked) return; // Prevent multiple likes
-
-            try {
-                const response = await fetch('/api/hearts', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ postId: currentPostId })
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-                    userHasLiked = true;
-                    localStorage.setItem(`liked_${currentPostId}`, 'true');
-                    updateHeartUI(data.count, true);
-                } else {
-                    console.log('Heart update failed');
-                }
-            } catch (error) {
-                console.log('Heart update failed:', error);
-            }
-        }
-
-        function updateHeartUI(count, liked) {
-            heartCount.textContent = count;
-            heartButton.setAttribute('aria-pressed', liked);
-        }
-
-        heartButton.addEventListener('click', handleHeartClick);
         document.getElementById('year').textContent = new Date().getFullYear();
         loadPost();
-        loadHeartData();
     </script>
 </body>
 </html>
