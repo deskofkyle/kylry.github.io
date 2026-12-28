@@ -4,203 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog - Kyle Ryan</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Charter', 'Georgia', 'Times New Roman', serif;
-            line-height: 1.58;
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 60px 20px;
-            color: #1a1a1a;
-            background: #ffffff;
-            font-size: 18px;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        .header {
-            border-bottom: 1px solid #e6e6e6;
-            padding-bottom: 2em;
-            margin-bottom: 3em;
-        }
-        
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 0.2em;
-            color: #1a1a1a;
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-        }
-        
-        .subtitle {
-            font-size: 1.1em;
-            color: #6b6b6b;
-            margin-bottom: 1em;
-            font-style: normal;
-            font-weight: 300;
-        }
-        
-        .author {
-            font-size: 0.9em;
-            color: #6b6b6b;
-            font-family: inherit;
-        }
-        
-        .author strong {
-            color: #1a1a1a;
-            font-weight: 500;
-        }
-        
-        .nav {
-            margin-bottom: 2em;
-            padding: 1em 0;
-            border-bottom: 1px solid #f2f2f2;
-        }
-        
-        .nav a {
-            color: #1a1a1a;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 2px;
-            margin-right: 1.5em;
-            font-size: 0.9em;
-            transition: color 0.2s ease;
-        }
-        
-        .nav a:hover {
-            color: #0066cc;
-        }
-        
-        .post-list {
-            margin-bottom: 2em;
-        }
-        
-        .post-item {
-            margin-bottom: 3em;
-            padding: 0 0 2em 0;
-            border-bottom: 1px solid #f2f2f2;
-        }
-        
-        .post-item:last-child {
-            border-bottom: none;
-        }
-        
-        .post-title {
-            font-size: 1.6em;
-            font-weight: 400;
-            margin-bottom: 0.5em;
-            line-height: 1.3;
-        }
-        
-        .post-title a {
-            color: #1a1a1a;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-        
-        .post-title a:hover {
-            color: #0066cc;
-        }
-        
-        .post-date {
-            color: #6b6b6b;
-            font-size: 0.85em;
-            margin-bottom: 1em;
-            font-family: inherit;
-            font-weight: 300;
-        }
-        
-        .post-excerpt {
-            color: #4a4a4a;
-            line-height: 1.6;
-            font-size: 1em;
-        }
-        
-        .footer {
-            margin-top: 4em;
-            padding-top: 2em;
-            border-top: 1px solid #e6e6e6;
-            text-align: center;
-            color: #6b6b6b;
-            font-size: 0.8em;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=swap">
+    <link rel="stylesheet" href="blog.css">
 </head>
 <body>
-    <div class="nav">
-        <a href="../index.html">← Home</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-    </div>
-    
-    <div class="header">
+    <header class="masthead">
+        <svg class="emblem" viewBox="-150 -150 300 300" aria-hidden="true"><path d="M128 0L147 13L126 22L143 38L120 44L134 63L111 64L121 85L98 82L105 105L82 98L85 121L64 111L63 134L44 120L38 143L22 126L13 147L0 128L-13 147L-22 126L-38 143L-44 120L-63 134L-64 111L-85 121L-82 98L-105 105L-98 82L-121 85L-111 64L-134 63L-120 44L-143 38L-126 22L-147 13L-128 0L-147 -13L-126 -22L-143 -38L-120 -44L-134 -63L-111 -64L-121 -85L-98 -82L-105 -105L-82 -98L-85 -121L-64 -111L-63 -134L-44 -120L-38 -143L-22 -126L-13 -147L-0 -128L13 -147L22 -126L38 -143L44 -120L63 -134L64 -111L85 -121L82 -98L105 -105L98 -82L121 -85L111 -64L134 -63L120 -44L143 -38L126 -22L147 -13Z"/><text y="58">K</text></svg>
         <h1>Kyle Ryan</h1>
-        <p class="subtitle">Developer Blog</p>
-        <p class="author">by <strong>Kyle Ryan</strong> • iOS Engineer</p>
-    </div>
-    
-    <div class="post-list" id="posts">
-        <!-- Posts will be loaded here -->
-    </div>
-    
-    <div class="footer">
-        <p>© 2025 Kyle Ryan. All rights reserved.</p>
-    </div>
-    
+        <p class="tagline">Software engineer in San Francisco. Technology, humanity and art.</p>
+        <p class="human">Written by a human</p>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../resume.pdf">Résumé</a>
+        </nav>
+    </header>
+
+    <main class="column">
+        <h2 class="contents-title">Contents</h2>
+        <ol class="contents" id="posts"></ol>
+    </main>
+
+    <footer class="column site-footer">
+        <span>© <span id="year">2026</span> Kyle Ryan · Written by a human</span>
+        <a href="../index.html">Home</a>
+    </footer>
+
+    <script src="blog.js"></script>
     <script>
-        // Blog posts data - add your posts here
-        const posts = [
-            {
-                title: "How do I grade AI tools as an iOS Engineer in July 2025",
-                date: "2025-07-28",
-                excerpt: "AI tools make big promises to revolutionize coding, but my day-to-day reality is more nuanced. Every developer seems to have strong opinions about AI - either it's amazing or useless. Here are my grades based on real iOS development work.",
-                filename: "ios-development-pipeline-ai-analysis.md"
-            },
-            {
-                title: "Welcome to My Blog",
-                date: "2024-01-01",
-                excerpt: "This is the beginning of my blog where I'll share thoughts on technology, humanity, and art.",
-                filename: "welcome-to-my-blog.md"
-            }
-        ];
-        
-        // Load posts
-        function loadPosts() {
-            const postsContainer = document.getElementById('posts');
-            
-            posts.forEach(post => {
-                const postItem = document.createElement('div');
-                postItem.className = 'post-item';
-                postItem.innerHTML = `
-                    <div class="post-title">
-                        <a href="post.html?post=${post.filename}">${post.title}</a>
-                    </div>
-                    <div class="post-date">${formatDate(post.date)}</div>
-                    <div class="post-excerpt">${post.excerpt}</div>
-                `;
-                postsContainer.appendChild(postItem);
-            });
-        }
-        
-        function formatDate(dateStr) {
-            const date = new Date(dateStr);
-            return date.toLocaleDateString('en-US', { 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
-            });
-        }
-        
-        // Load posts when page loads
-        document.addEventListener('DOMContentLoaded', loadPosts);
+        // The list of posts lives in posts.json. Newest first; numbered from the oldest.
+        const list = document.getElementById('posts');
+        loadPosts().then(POSTS => POSTS.forEach((post, i) => {
+            const item = document.createElement('li');
+            const numeral = document.createElement('span');
+            numeral.className = 'numeral';
+            numeral.textContent = toRoman(POSTS.length - i) + '.';
+            const link = document.createElement('a');
+            link.href = 'post.html?post=' + encodeURIComponent(post.filename);
+            link.textContent = post.title;
+            const title = document.createElement('span');
+            title.className = 'entry';
+            title.append(numeral, link);
+            const leader = document.createElement('span');
+            leader.className = 'leader';
+            const date = document.createElement('time');
+            date.dateTime = post.date;
+            date.textContent = formatDate(post.date);
+            item.append(title, leader, date);
+            list.appendChild(item);
+        })).catch(() => {
+            list.innerHTML = '<li>The list of posts could not be loaded.</li>';
+        });
+        document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
