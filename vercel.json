@@ -1,5 +1,13 @@
 {
   "version": 2,
+  "redirects": [
+    {
+      "source": "/blog/post.html",
+      "has": [{ "type": "query", "key": "post", "value": "(?<slug>[a-zA-Z0-9_-]+)\\.md" }],
+      "destination": "/blog/:slug/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

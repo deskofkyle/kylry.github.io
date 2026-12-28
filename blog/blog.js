@@ -1,11 +1,17 @@
 // Shared by index.html and post.html.
 
 // Every post is listed in posts.json, newest first.
-// To publish a post: add its Markdown file to posts/ and add an entry to posts.json.
+// To publish a post: add its Markdown file to posts/, add an entry to posts.json, then run
+// node scripts/build-blog.mjs and commit the page and share card that it writes.
 async function loadPosts() {
-    const response = await fetch('posts.json');
+    const response = await fetch('/blog/posts.json');
     if (!response.ok) throw new Error('posts.json could not be loaded');
     return response.json();
+}
+
+// Each post has its own page, which scripts/build-blog.mjs writes.
+function postPath(post) {
+    return '/blog/' + post.filename.replace(/\.md$/, '') + '/';
 }
 
 // Dates are written as YYYY-MM-DD and shown as written, whatever the reader's time zone.

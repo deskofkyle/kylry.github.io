@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- The template for every post. Edit this file, then run: node scripts/build-blog.mjs -->
+<html lang="en" data-post="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog Post - Kyle Ryan</title>
+    <!-- share tags -->
+    <!-- /share tags -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=swap">
-    <link rel="stylesheet" href="blog.css">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <link rel="stylesheet" href="/blog/share.css">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
-    <a class="running-head" href="index.html">Kyle Ryan</a>
+    <a class="running-head" href="/blog/">Kyle Ryan</a>
 
     <article class="column">
         <p class="post-meta"><time id="post-date"></time><span id="post-minutes"></span><span class="human">Written by a human</span></p>
@@ -26,14 +30,8 @@
             </button>
         </div>
 
-        <!-- Share controls. The links below are the default and may be replaced by share.js. -->
-        <div class="social-share">
-            Share:
-            <a href="#" id="share-twitter">Twitter</a>
-            <a href="#" id="share-linkedin">LinkedIn</a>
-            <a href="#" id="share-facebook">Facebook</a>
-            <a href="#" id="share-email">Email</a>
-        </div>
+        <!-- Filled in by share.js -->
+        <div id="share"></div>
 
         <div class="author">
             <svg class="emblem" viewBox="-150 -150 300 300" aria-hidden="true"><path d="M128 0L147 13L126 22L143 38L120 44L134 63L111 64L121 85L98 82L105 105L82 98L85 121L64 111L63 134L44 120L38 143L22 126L13 147L0 128L-13 147L-22 126L-38 143L-44 120L-63 134L-64 111L-85 121L-82 98L-105 105L-98 82L-121 85L-111 64L-134 63L-120 44L-143 38L-126 22L-147 13L-128 0L-147 -13L-126 -22L-143 -38L-120 -44L-134 -63L-111 -64L-121 -85L-98 -82L-105 -105L-82 -98L-85 -121L-64 -111L-63 -134L-44 -120L-38 -143L-22 -126L-13 -147L-0 -128L13 -147L22 -126L38 -143L44 -120L63 -134L64 -111L85 -121L82 -98L105 -105L98 -82L121 -85L111 -64L134 -63L120 -44L143 -38L126 -22L147 -13Z"/><text y="58">K</text></svg>
@@ -42,20 +40,22 @@
 
         <div class="next" id="next" hidden>
             <p class="kicker">Now read this</p>
-            <h2><a id="next-link" href="index.html"></a></h2>
+            <h2><a id="next-link" href="/blog/"></a></h2>
             <p id="next-excerpt"></p>
         </div>
     </article>
 
     <footer class="column site-footer">
         <span>© <span id="year">2026</span> Kyle Ryan · Written by a human</span>
-        <a href="index.html">All posts</a>
-        <a href="../index.html">Home</a>
+        <a href="/blog/">All posts</a>
+        <a href="/">Home</a>
     </footer>
 
-    <script src="blog.js"></script>
+    <script src="/blog/blog.js"></script>
+    <script src="/blog/share.js"></script>
     <script>
-        const postFilename = new URLSearchParams(window.location.search).get('post');
+        // Set by scripts/build-blog.mjs on the page it writes for each post.
+        const postFilename = document.documentElement.dataset.post;
         let POSTS = [], postIndex = -1, meta;
         const content = document.getElementById('post-content');
 
@@ -71,7 +71,7 @@
                 postIndex = POSTS.findIndex(post => post.filename === postFilename);
                 meta = POSTS[postIndex];
                 if (!meta) throw new Error('Post not found');
-                const response = await fetch('posts/' + meta.filename);
+                const response = await fetch('/blog/posts/' + meta.filename);
                 if (!response.ok) throw new Error('Post not found');
 
                 content.innerHTML = marked.parse(await response.text());
@@ -88,12 +88,17 @@
                 document.title = meta.title + ' - Kyle Ryan';
 
                 showNextPost();
+                setupSharing({
+                    url: document.querySelector('link[rel=canonical]').href,
+                    title: meta.title,
+                    excerpt: meta.excerpt,
+                    content,
+                    mount: document.getElementById('share')
+                });
             } catch (error) {
                 console.error('Error loading post:', error);
-                content.innerHTML = '<p class="loading">This post could not be loaded. <a href="index.html">Back to all posts</a>.</p>';
+                content.innerHTML = '<p class="loading">This post could not be loaded. <a href="/blog/">Back to all posts</a>.</p>';
             }
-
-            setupSocialSharing(meta);
         }
 
         // Points to the next older post, or back to the newest from the oldest.
@@ -101,22 +106,10 @@
             if (POSTS.length < 2) return;
             const next = POSTS[(postIndex + 1) % POSTS.length];
             const link = document.getElementById('next-link');
-            link.href = 'post.html?post=' + encodeURIComponent(next.filename);
+            link.href = postPath(next);
             link.textContent = next.title;
             document.getElementById('next-excerpt').textContent = next.excerpt;
             document.getElementById('next').hidden = false;
-        }
-
-        function setupSocialSharing(meta) {
-            const url = encodeURIComponent(window.location.href);
-            const title = encodeURIComponent(meta?.title || 'Blog Post');
-            const text = encodeURIComponent(`Check out this blog post: ${meta?.title || 'Blog Post'}`);
-
-            if (!document.getElementById('share-twitter')) return;
-            document.getElementById('share-twitter').href = `https://twitter.com/intent/tweet?url=${url}&text=${text}`;
-            document.getElementById('share-linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-            document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
-            document.getElementById('share-email').href = `mailto:?subject=${title}&body=${text}%20${url}`;
         }
 
         // Kudos button, backed by the existing hearts API
