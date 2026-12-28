@@ -4,540 +4,153 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog Post - Kyle Ryan</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Charter', 'Georgia', 'Times New Roman', serif;
-            line-height: 1.58;
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 60px 20px;
-            color: #1a1a1a;
-            background: #ffffff;
-            font-size: 18px;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        .nav {
-            margin-bottom: 2em;
-            padding: 1em 0;
-            border-bottom: 1px solid #f2f2f2;
-        }
-        
-        .nav a {
-            color: #1a1a1a;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 2px;
-            margin-right: 1.5em;
-            font-size: 0.9em;
-            transition: color 0.2s ease;
-        }
-        
-        .nav a:hover {
-            color: #0066cc;
-        }
-        
-        .post-header {
-            margin-bottom: 3em;
-            padding: 0 0 2em 0;
-            border-bottom: 1px solid #e6e6e6;
-        }
-        
-        .post-title {
-            font-size: 2.5em;
-            margin-bottom: 0.3em;
-            color: #1a1a1a;
-            font-weight: 400;
-            line-height: 1.2;
-            display: none; /* Hide duplicate title - content will show the markdown h1 */
-        }
-        
-        .post-date {
-            color: #6b6b6b;
-            font-size: 0.9em;
-            font-family: inherit;
-            font-weight: 300;
-        }
-        
-        .author-info {
-            margin-top: 1em;
-            padding-top: 1em;
-            border-top: 1px solid #f2f2f2;
-            color: #6b6b6b;
-            font-size: 0.9em;
-        }
-        
-        .author-info strong {
-            color: #1a1a1a;
-            font-weight: 500;
-        }
-        
-        .post-content {
-            margin-bottom: 3em;
-            padding: 0;
-        }
-        
-        .post-content h1 {
-            font-size: 2.2em;
-            margin-bottom: 1em;
-            color: #1a1a1a;
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            border-bottom: 1px solid #e6e6e6;
-            padding-bottom: 0.5em;
-            line-height: 1.2;
-        }
-        
-        .post-content h2 {
-            font-size: 1.6em;
-            margin-top: 2.5em;
-            margin-bottom: 1em;
-            color: #1a1a1a;
-            font-weight: 400;
-            line-height: 1.3;
-        }
-        
-        .post-content h3 {
-            font-size: 1.3em;
-            margin-top: 1.8em;
-            margin-bottom: 0.8em;
-            color: #1a1a1a;
-            font-weight: 400;
-        }
-        
-        .post-content p {
-            margin-bottom: 1.5em;
-            color: #4a4a4a;
-            line-height: 1.6;
-        }
-        
-        .post-content ul, .post-content ol {
-            margin-bottom: 1.5em;
-            padding-left: 1.5em;
-            color: #4a4a4a;
-        }
-        
-        .post-content li {
-            margin-bottom: 0.5em;
-        }
-        
-        .post-content strong {
-            color: #1a1a1a;
-            font-weight: 600;
-        }
-        
-        a {
-            color: #1a1a1a;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 2px;
-            transition: color 0.2s ease;
-        }
-        
-        a:hover {
-            color: #0066cc;
-        }
-        
-        .post-content blockquote {
-            border-left: 4px solid #e6e6e6;
-            padding: 1em 1em 1em 2em;
-            margin: 1.5em 0;
-            color: #6b6b6b;
-            font-style: italic;
-            background: #f9f9f9;
-            border-radius: 4px;
-        }
-        
-        .post-content code {
-            background: #f5f5f5;
-            color: #d73a49;
-            padding: 3px 6px;
-            border-radius: 4px;
-            font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
-            font-size: 0.85em;
-        }
-        
-        .post-content pre {
-            background: #f5f5f5;
-            color: #1a1a1a;
-            padding: 1.5em;
-            border-radius: 6px;
-            overflow-x: auto;
-            margin: 1.5em 0;
-            border: 1px solid #e6e6e6;
-        }
-        
-        .post-content pre code {
-            background: none;
-            padding: 0;
-            color: inherit;
-        }
-        
-        .post-content img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin: 1.5em 0;
-            border: 1px solid #e6e6e6;
-        }
-        
-        .post-content table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5em 0;
-            background: #ffffff;
-            border: 1px solid #e6e6e6;
-            border-radius: 6px;
-            overflow: hidden;
-            font-family: inherit;
-        }
-        
-        .post-content th,
-        .post-content td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid #e6e6e6;
-            color: #4a4a4a;
-        }
-        
-        .post-content th {
-            background: #f9f9f9;
-            font-weight: 600;
-            color: #1a1a1a;
-            font-size: 0.85em;
-            border-bottom: 2px solid #e6e6e6;
-        }
-        
-        .post-content tr:hover {
-            background: #f9f9f9;
-        }
-        
-        .post-content td:nth-child(2) {
-            font-weight: 600;
-            color: #1a1a1a;
-        }
-        
-        .heart-section {
-            text-align: center;
-            margin: 3em 0;
-            padding: 1.5em;
-            background: #f9f9f9;
-            border: 1px solid #e6e6e6;
-            border-radius: 6px;
-        }
-        
-        .heart-btn {
-            background: #ffffff;
-            border: 2px solid #e6e6e6;
-            border-radius: 6px;
-            padding: 12px 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 16px;
-            color: #4a4a4a;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .heart-btn:hover {
-            border-color: #ff6b6b;
-            background: #fff5f5;
-            transform: scale(1.05);
-        }
-        
-        .heart-btn.liked {
-            border-color: #ff6b6b;
-            background: #fff5f5;
-            color: #ff6b6b;
-        }
-        
-        .heart-btn.liked .heart-icon {
-            color: #ff6b6b;
-        }
-        
-        .heart-icon {
-            font-size: 18px;
-            transition: all 0.3s ease;
-        }
-        
-        .heart-count {
-            font-weight: 600;
-            min-width: 20px;
-            text-align: left;
-        }
-        
-        .heart-label {
-            color: #6b6b6b;
-            font-size: 14px;
-            margin-left: 10px;
-        }
-        
-        .heart-btn:active {
-            transform: scale(0.95);
-        }
-        
-        .social-share {
-            background: #f9f9f9;
-            padding: 2em;
-            border-radius: 8px;
-            margin-top: 3em;
-            border: 1px solid #e6e6e6;
-        }
-        
-        .social-share h3 {
-            margin-top: 0;
-            margin-bottom: 1em;
-            color: #1a1a1a;
-            font-size: 1.1em;
-            font-weight: 500;
-        }
-        
-        .share-buttons {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        
-        .share-btn {
-            padding: 10px 16px;
-            border: 1px solid #e6e6e6;
-            border-radius: 4px;
-            cursor: pointer;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 500;
-            transition: all 0.2s;
-            background: #ffffff;
-            color: #4a4a4a;
-        }
-        
-        .share-btn:hover {
-            background: #f0f0f0;
-            color: #1a1a1a;
-        }
-        
-        .share-twitter:hover {
-            color: #1da1f2;
-            border-color: #1da1f2;
-        }
-        
-        .share-linkedin:hover {
-            color: #0077b5;
-            border-color: #0077b5;
-        }
-        
-        .share-facebook:hover {
-            color: #4267b2;
-            border-color: #4267b2;
-        }
-        
-        .share-email:hover {
-            color: #0066cc;
-            border-color: #0066cc;
-        }
-        
-        .loading {
-            text-align: center;
-            color: #6b6b6b;
-            font-style: italic;
-        }
-        
-        .footer {
-            margin-top: 4em;
-            padding-top: 2em;
-            border-top: 1px solid #e6e6e6;
-            text-align: center;
-            color: #6b6b6b;
-            font-size: 0.8em;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=swap">
+    <link rel="stylesheet" href="blog.css">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
-    <div class="nav">
-        <a href="index.html">← Back to Blog</a>
+    <a class="running-head" href="index.html">Kyle Ryan</a>
+
+    <article class="column">
+        <p class="post-meta"><time id="post-date"></time><span id="post-minutes"></span><span class="human">Written by a human</span></p>
+
+        <div class="prose" id="post-content">
+            <p class="loading">Loading post content...</p>
+        </div>
+
+        <div class="kudos-row">
+            <button class="kudos" id="heart-btn" aria-pressed="false">
+                <i></i><span><span id="heart-count">0</span> kudos</span>
+            </button>
+        </div>
+
+        <!-- Share controls. The links below are the default and may be replaced by share.js. -->
+        <div class="social-share">
+            Share:
+            <a href="#" id="share-twitter">Twitter</a>
+            <a href="#" id="share-linkedin">LinkedIn</a>
+            <a href="#" id="share-facebook">Facebook</a>
+            <a href="#" id="share-email">Email</a>
+        </div>
+
+        <div class="author">
+            <svg class="emblem" viewBox="-150 -150 300 300" aria-hidden="true"><path d="M128 0L147 13L126 22L143 38L120 44L134 63L111 64L121 85L98 82L105 105L82 98L85 121L64 111L63 134L44 120L38 143L22 126L13 147L0 128L-13 147L-22 126L-38 143L-44 120L-63 134L-64 111L-85 121L-82 98L-105 105L-98 82L-121 85L-111 64L-134 63L-120 44L-143 38L-126 22L-147 13L-128 0L-147 -13L-126 -22L-143 -38L-120 -44L-134 -63L-111 -64L-121 -85L-98 -82L-105 -105L-82 -98L-85 -121L-64 -111L-63 -134L-44 -120L-38 -143L-22 -126L-13 -147L-0 -128L13 -147L22 -126L38 -143L44 -120L63 -134L64 -111L85 -121L82 -98L105 -105L98 -82L121 -85L111 -64L134 -63L120 -44L143 -38L126 -22L147 -13Z"/><text y="58">K</text></svg>
+            <div><b>Kyle Ryan</b><span>Software engineer in San Francisco, writing about technology, humanity and art. Every post here is written by a human.</span></div>
+        </div>
+
+        <div class="next" id="next" hidden>
+            <p class="kicker">Now read this</p>
+            <h2><a id="next-link" href="index.html"></a></h2>
+            <p id="next-excerpt"></p>
+        </div>
+    </article>
+
+    <footer class="column site-footer">
+        <span>© <span id="year">2026</span> Kyle Ryan · Written by a human</span>
+        <a href="index.html">All posts</a>
         <a href="../index.html">Home</a>
-    </div>
-    
-    <div class="post-header">
-        <h1 class="post-title" id="post-title">Loading...</h1>
-        <div class="post-date" id="post-date">Loading...</div>
-        <div class="author-info">
-            Written by <strong>Kyle Ryan</strong> • iOS Engineer
-        </div>
-    </div>
-    
-    <div class="post-content" id="post-content">
-        <div class="loading">Loading post content...</div>
-    </div>
-    
-    <div class="heart-section">
-        <button class="heart-btn" id="heart-btn">
-            <span class="heart-icon" id="heart-icon">♡</span>
-            <span class="heart-count" id="heart-count">0</span>
-        </button>
-        <span class="heart-label">likes</span>
-    </div>
-    
-    <div class="social-share">
-        <h3>Share this post</h3>
-        <div class="share-buttons">
-            <a href="#" class="share-btn share-twitter" id="share-twitter">Share on Twitter</a>
-            <a href="#" class="share-btn share-linkedin" id="share-linkedin">Share on LinkedIn</a>
-            <a href="#" class="share-btn share-facebook" id="share-facebook">Share on Facebook</a>
-            <a href="#" class="share-btn share-email" id="share-email">Share via Email</a>
-        </div>
-    </div>
-    
-    <div class="footer">
-        <p>© 2025 Kyle Ryan. All rights reserved.</p>
-    </div>
-    
+    </footer>
+
+    <script src="blog.js"></script>
     <script>
-        // Get the post parameter from URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const postFilename = urlParams.get('post');
-        
-        // Post metadata
-        const postMeta = {
-            'ios-development-pipeline-ai-analysis.md': {
-                title: 'How do I grade AI tools as an iOS Engineer in July 2025',
-                date: '2025-07-28'
-            },
-            'welcome-to-my-blog.md': {
-                title: 'Welcome to My Blog',
-                date: '2024-01-01'
-            }
-        };
-        
+        const postFilename = new URLSearchParams(window.location.search).get('post');
+        let POSTS = [], postIndex = -1, meta;
+        const content = document.getElementById('post-content');
+
         async function loadPost() {
             if (!postFilename) {
-                document.getElementById('post-content').innerHTML = '<p>No post specified.</p>';
+                content.innerHTML = '<p class="loading">No post specified.</p>';
                 return;
             }
-            
+
             try {
-                const response = await fetch(`posts/${postFilename}`);
-                if (!response.ok) {
-                    throw new Error('Post not found');
-                }
-                
-                const markdown = await response.text();
-                const html = marked.parse(markdown);
-                
-                // Update content
-                document.getElementById('post-content').innerHTML = html;
-                
-                // Update metadata
-                const meta = postMeta[postFilename];
-                if (meta) {
-                    document.getElementById('post-title').textContent = meta.title;
-                    document.getElementById('post-date').textContent = formatDate(meta.date);
-                    document.title = `${meta.title} - Kyle Ryan`;
-                }
-                
-                // Setup social sharing
-                setupSocialSharing(meta);
-                
+                // Only files listed in posts.json are loaded.
+                POSTS = await loadPosts();
+                postIndex = POSTS.findIndex(post => post.filename === postFilename);
+                meta = POSTS[postIndex];
+                if (!meta) throw new Error('Post not found');
+                const response = await fetch('posts/' + meta.filename);
+                if (!response.ok) throw new Error('Post not found');
+
+                content.innerHTML = marked.parse(await response.text());
+
+                // The drop cap goes on the first paragraph that starts with text.
+                const lead = [...content.querySelectorAll(':scope > p')]
+                    .find(p => !p.querySelector('img') && p.textContent.trim().length > 80);
+                if (lead) lead.classList.add('lead');
+
+                const words = content.textContent.trim().split(/\s+/).length;
+                document.getElementById('post-date').dateTime = meta.date;
+                document.getElementById('post-date').textContent = formatDate(meta.date);
+                document.getElementById('post-minutes').textContent = ' · ' + Math.max(1, Math.round(words / 220)) + ' min read';
+                document.title = meta.title + ' - Kyle Ryan';
+
+                showNextPost();
             } catch (error) {
                 console.error('Error loading post:', error);
-                document.getElementById('post-content').innerHTML = '<p>Error loading post. Please try again later.</p>';
+                content.innerHTML = '<p class="loading">This post could not be loaded. <a href="index.html">Back to all posts</a>.</p>';
             }
+
+            setupSocialSharing(meta);
         }
-        
+
+        // Points to the next older post, or back to the newest from the oldest.
+        function showNextPost() {
+            if (POSTS.length < 2) return;
+            const next = POSTS[(postIndex + 1) % POSTS.length];
+            const link = document.getElementById('next-link');
+            link.href = 'post.html?post=' + encodeURIComponent(next.filename);
+            link.textContent = next.title;
+            document.getElementById('next-excerpt').textContent = next.excerpt;
+            document.getElementById('next').hidden = false;
+        }
+
         function setupSocialSharing(meta) {
             const url = encodeURIComponent(window.location.href);
             const title = encodeURIComponent(meta?.title || 'Blog Post');
             const text = encodeURIComponent(`Check out this blog post: ${meta?.title || 'Blog Post'}`);
-            
+
+            if (!document.getElementById('share-twitter')) return;
             document.getElementById('share-twitter').href = `https://twitter.com/intent/tweet?url=${url}&text=${text}`;
             document.getElementById('share-linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
             document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
             document.getElementById('share-email').href = `mailto:?subject=${title}&body=${text}%20${url}`;
         }
-        
-        function formatDate(dateStr) {
-            const date = new Date(dateStr);
-            return date.toLocaleDateString('en-US', { 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
-            });
-        }
-        
-        // Heart button functionality via Vercel API
-        let heartButton, heartIcon, heartCount;
-        let currentPostId = '';
+
+        // Kudos button, backed by the existing hearts API
+        const heartButton = document.getElementById('heart-btn');
+        const heartCount = document.getElementById('heart-count');
+        const currentPostId = postFilename || 'default';
         let userHasLiked = false;
-        
-        async function initHeartButton() {
-            heartButton = document.getElementById('heart-btn');
-            heartIcon = document.getElementById('heart-icon');
-            heartCount = document.getElementById('heart-count');
-            
-            if (!heartButton) return;
-            
-            const urlParams = new URLSearchParams(window.location.search);
-            currentPostId = urlParams.get('post') || 'default';
-            
-            // Load heart count and user state
-            await loadHeartData();
-            
-            // Add click handler
-            heartButton.addEventListener('click', handleHeartClick);
-        }
-        
+
         async function loadHeartData() {
             try {
-                // Check if user has liked this post (localStorage)
                 userHasLiked = localStorage.getItem(`liked_${currentPostId}`) === 'true';
-                
-                // Get current heart count from Vercel API
                 const response = await fetch(`/api/hearts?postId=${encodeURIComponent(currentPostId)}`);
-                
-                if (response.ok) {
-                    const data = await response.json();
-                    const count = data.count || 0;
-                    updateHeartUI(count, userHasLiked);
-                } else {
-                    updateHeartUI(0, false);
-                }
+                const data = response.ok ? await response.json() : {};
+                updateHeartUI(data.count || 0, userHasLiked);
             } catch (error) {
                 console.log('Heart data load failed, using fallback');
-                updateHeartUI(0, false);
+                updateHeartUI(0, userHasLiked);
             }
         }
-        
+
         async function handleHeartClick() {
             if (userHasLiked) return; // Prevent multiple likes
-            
+
             try {
-                // Increment heart count via Vercel API
                 const response = await fetch('/api/hearts', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ postId: currentPostId })
                 });
-                
+
                 if (response.ok) {
                     const data = await response.json();
-                    
-                    // Mark user as having liked
                     userHasLiked = true;
                     localStorage.setItem(`liked_${currentPostId}`, 'true');
-                    
-                    // Update UI
                     updateHeartUI(data.count, true);
                 } else {
                     console.log('Heart update failed');
@@ -546,28 +159,16 @@
                 console.log('Heart update failed:', error);
             }
         }
-        
+
         function updateHeartUI(count, liked) {
-            if (!heartCount || !heartIcon || !heartButton) return;
-            
             heartCount.textContent = count;
-            
-            if (liked) {
-                heartIcon.textContent = '♥';
-                heartButton.classList.add('liked');
-                heartButton.style.cursor = 'default';
-            } else {
-                heartIcon.textContent = '♡';
-                heartButton.classList.remove('liked');
-                heartButton.style.cursor = 'pointer';
-            }
+            heartButton.setAttribute('aria-pressed', liked);
         }
-        
-        // Load post when page loads
-        document.addEventListener('DOMContentLoaded', () => {
-            loadPost();
-            initHeartButton();
-        });
+
+        heartButton.addEventListener('click', handleHeartClick);
+        document.getElementById('year').textContent = new Date().getFullYear();
+        loadPost();
+        loadHeartData();
     </script>
 </body>
 </html>
