@@ -60,10 +60,7 @@
         const content = document.getElementById('post-content');
 
         async function loadPost() {
-            if (!postFilename) {
-                content.innerHTML = '<p class="loading">No post specified.</p>';
-                return;
-            }
+            if (!postFilename) return openOldLink();
 
             try {
                 // Only files listed in posts.json are loaded.
@@ -99,6 +96,13 @@
                 console.error('Error loading post:', error);
                 content.innerHTML = '<p class="loading">This post could not be loaded. <a href="/blog/">Back to all posts</a>.</p>';
             }
+        }
+
+        // Posts used to be at post.html?post=<filename>. Sends those links to the post's own page.
+        async function openOldLink() {
+            const filename = new URLSearchParams(location.search).get('post');
+            const post = (await loadPosts().catch(() => [])).find(post => post.filename === filename);
+            location.replace(post ? postPath(post) + location.hash : '/blog/');
         }
 
         // Points to the next older post, or back to the newest from the oldest.
